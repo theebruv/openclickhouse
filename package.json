@@ -1,0 +1,33 @@
+{
+  "name": "clickhouse-local",
+  "version": "1.0.0",
+  "description": "Local ClickHouse development environment",
+  "type": "module",
+  "scripts": {
+    "start": "docker-compose up -d && bun run cli.ts status",
+    "stop": "docker-compose stop",
+    "down": "docker-compose down",
+    "restart": "docker-compose restart",
+    "logs": "docker-compose logs -f",
+    "status": "bun run cli.ts status",
+    "shell": "bun run cli.ts shell",
+    "query": "bun run cli.ts query",
+    "test": "bun run cli.ts test",
+    "health": "bun run cli.ts health",
+    "metrics": "bun run cli.ts metrics",
+    "backup": "bun run cli.ts backup",
+    "clean": "bun run cli.ts clean",
+    "setup": "bun run cli.ts setup",
+    "help": "bun run cli.ts help"
+  },
+  "keywords": ["clickhouse", "docker", "analytics", "database"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0"
+  }
+}

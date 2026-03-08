@@ -1,0 +1,42 @@
+# Docker volumes
+clickhouse_data/
+prometheus_data/
+grafana_data/
+
+# Dependencies
+node_modules/
+bun.lockb
+
+# Logs
+*.log
+
+# Backup files
+backup/
+*.zip
+*.tar.gz
+
+# Local environment
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
+# Data files (unless specifically needed)
+*.csv
+*.json
+!package.json
+!tsconfig.json

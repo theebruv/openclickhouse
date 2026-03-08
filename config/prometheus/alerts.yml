@@ -1,0 +1,53 @@
+groups:
+    - name: clickhouse_alerts
+      interval: 30s
+      rules:
+          # High query latency alert
+          - alert: HighQueryLatency
+            expr: histogram_quantile(0.95, rate(ClickHouseProfileEvents_Query[5m])) > 5
+            for: 5m
+            labels:
+                severity: warning
+            annotations:
+                summary: "High ClickHouse query latency"
+                description: "95th percentile query latency is above 5 seconds for the last 5 minutes"
+
+          # High memory usage alert
+          - alert: HighMemoryUsage
+            expr: (ClickHouseMetrics_MemoryTracking / 1024 / 1024 / 1024) > 8
+            for: 5m
+            labels:
+                severity: warning
+            annotations:
+                summary: "High ClickHouse memory usage"
+                description: "ClickHouse memory usage is above 8GB"
+
+          # Disk space alert
+          - alert: LowDiskSpace
+            expr: (ClickHouseAsyncMetrics_FilesystemMainPathAvailableBytes / ClickHouseAsyncMetrics_FilesystemMainPathTotalBytes) < 0.1
+            for: 5m
+            labels:
+                severity: critical
+            annotations:
+                summary: "Low disk space on ClickHouse"
+                description: "Less than 10% disk space available"
+
+          # Too many failed queries
+          - alert: HighQueryFailureRate
+            expr: rate(ClickHouseProfileEvents_FailedQuery[5m]) > 10
+            for: 5m
+            labels:
+                severity: warning
+            annotations:
+                summary: "High ClickHouse query failure rate"
+                description: "More than 10 failed queries per second"
+
+          # Server down alert
+          - alert: ClickHouseDown
+            expr: up{job="clickhouse"} == 0
+            for: 1m
+            labels:
+                severity: critical
+            annotations:
+                summary: "ClickHouse server is down"
+                description: "ClickHouse server has been down for more than 1 minute"

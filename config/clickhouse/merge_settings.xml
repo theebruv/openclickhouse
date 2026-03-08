@@ -1,0 +1,9 @@
+<clickhouse>
+    <merge_tree>
+        <!-- Maximum bytes to merge in one operation (150GB) -->
+        <max_bytes_to_merge_at_max_space_in_pool>161061273600</max_bytes_to_merge_at_max_space_in_pool>
+        
+        <!-- Number of threads for background merges -->
+        <max_replicated_merges_in_queue>16</max_replicated_merges_in_queue>
+    </merge_tree>
+</clickhouse>
